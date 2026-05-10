@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Login</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="login-box">
+    <h2>Login</h2>
+    <input type="email" id="email" placeholder="Email">
+    <input type="password" id="password" placeholder="Password">
+    <button onclick="login()">Login</button>
+    <br>
+    <button onclick="showModal('forgot')">Lupa Password</button>
+    <button onclick="showModal('register')">Daftar</button>
+  </div>
+
+  <!-- Modal -->
+  <div id="modalBox" class="modal">
+    <div class="modal-content">
+      <span onclick="closeModal()" class="close">&times;</span>
+      <p id="modalText"></p>
+    </div>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script>
+    function login(){
+      const email = document.getElementById("email").value;
+      const pass = document.getElementById("password").value;
+      if(email === dummyUser.email && pass === dummyUser.password){
+        window.location.href = "dashboard.html";
+      } else {
+        alert("email/password yang anda masukkan salah");
+      }
+    }
+    function showModal(type){
+      document.getElementById("modalBox").style.display="block";
+      document.getElementById("modalText").innerText = 
+        type === 'forgot' ? "Form Lupa Password" : "Form Pendaftaran";
+    }
+    function closeModal(){
+      document.getElementById("modalBox").style.display="none";
+    }
+  </script>
+</body>
+</html>

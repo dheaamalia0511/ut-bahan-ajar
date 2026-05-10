@@ -1,0 +1,40 @@
+<head>
+  <meta charset="UTF-8">
+  <title>Stok Bahan Ajar</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/data.js"></script>
+</head>
+<body onload="loadStok()">
+  <h2>Stok Bahan Ajar</h2>
+  <table border="1" id="stokTable">
+    <tr><th>Kode</th><th>Judul</th><th>Jumlah</th></tr>
+  </table>
+  <br>
+  <input type="text" id="kode" placeholder="Kode">
+  <input type="text" id="judul" placeholder="Judul">
+  <input type="number" id="jumlah" placeholder="Jumlah">
+  <button onclick="tambahStok()">Tambah</button>
+
+  <script src="js/data.js"></script>
+  <script>
+    function loadStok(){
+      const table = document.getElementById("stokTable");
+      dataBahanAjar.forEach(item=>{
+        const row = table.insertRow();
+        row.insertCell(0).innerText = item.kode;
+        row.insertCell(1).innerText = item.judul;
+        row.insertCell(2).innerText = item.jumlah;
+      });
+    }
+    function tambahStok(){
+      const kode = document.getElementById("kode").value;
+      const judul = document.getElementById("judul").value;
+      const jumlah = document.getElementById("jumlah").value;
+      const table = document.getElementById("stokTable");
+      const row = table.insertRow();
+      row.insertCell(0).innerText = kode;
+      row.insertCell(1).innerText = judul;
+      row.insertCell(2).innerText = jumlah;
+    }
+  </script>
+</body>

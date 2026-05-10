@@ -1,0 +1,28 @@
+<head>
+  <meta charset="UTF-8">
+  <title>Dashboard UT</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/data.js"></script>
+</head>
+<body onload="greeting()">
+  <h2 id="greet"></h2>
+  <nav>
+    <ul>
+      <li><a href="stok.html">Informasi Bahan Ajar</a></li>
+      <li><a href="tracking.html">Tracking Pengiriman</a></li>
+      <li><a href="#">Laporan</a></li>
+      <li><a href="#">Histori Transaksi</a></li>
+    </ul>
+  </nav>
+
+  <script>
+    function greeting(){
+      const hour = new Date().getHours();
+      let greet = "Selamat Malam";
+      if(hour < 12) greet = "Selamat Pagi";
+      else if(hour < 18) greet = "Selamat Siang";
+      else greet = "Selamat Sore";
+      document.getElementById("greet").innerText = greet + ", Dhea!";
+    }
+  </script>
+</body>

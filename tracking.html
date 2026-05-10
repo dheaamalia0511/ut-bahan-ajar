@@ -1,0 +1,49 @@
+<head>
+  <meta charset="UTF-8">
+  <title>Tracking Pengiriman</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/data.js"></script>
+</head>
+<body>
+  <h2>Tracking Pengiriman</h2>
+  <input type="text" id="doNumber" placeholder="Masukkan Nomor DO">
+  <button onclick="cariDO()">Cari</button>
+  <div id="result"></div>
+
+ <script src="js/data.js"></script>
+<script>
+  function cariDO(){
+    const no = document.getElementById("doNumber").value;
+    const data = trackingData.find(item => item.noDO === no);
+    if(data){
+      // Tentukan warna & lebar progress bar berdasarkan status
+      let progressColor = "#27ae60"; // default hijau
+      let progressWidth = "100%";
+      if(data.status === "Dalam Perjalanan"){
+        progressColor = "#e67e22"; // oranye
+        progressWidth = "70%";
+      } else if(data.status === "Sedang Diproses"){
+        progressColor = "#c0392b"; // merah
+        progressWidth = "40%";
+      } else if(data.status === "Sudah Diterima"){
+        progressColor = "#27ae60"; // hijau
+        progressWidth = "100%";
+      }
+
+      document.getElementById("result").innerHTML = `
+        <p><strong>Nama Mahasiswa:</strong> ${data.nama}</p>
+        <p><strong>Status:</strong> ${data.status}</p>
+        <p><strong>Ekspedisi:</strong> ${data.ekspedisi}</p>
+        <p><strong>Tanggal Kirim:</strong> ${data.tanggal}</p>
+        <p><strong>Jenis Paket:</strong> ${data.jenis}</p>
+        <p><strong>Total Bayar:</strong> Rp ${data.total}</p>
+        <div class="progress">
+          <div class="progress-bar" style="width:${progressWidth}; background:${progressColor};"></div>
+        </div>
+      `;
+    } else {
+      alert("Nomor DO tidak ditemukan");
+    }
+  }
+</script>
+
